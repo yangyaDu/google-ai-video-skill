@@ -1,5 +1,9 @@
 # Google AI Video Studio
 
+<p align="center">
+  <b>简体中文</b> | <b><a href="README_EN.md">English</a></b>
+</p>
+
 > 一个面向 **Google AI 全档位订阅用户**（Free / Plus / Pro / Ultra）的通用 AI 视频制作 Agent Skill。  
 > 严格遵循 **Anthropic Agent Skills 开放规范**，原生兼容 **Antigravity (`agy`)、Claude Code、Codex、Cursor、OpenCode**。
 
@@ -149,7 +153,7 @@ my-series/
 使用通用 Skills CLI 一键全局安装到本机已检测的 Agent（Antigravity / Claude Code / Codex / Cursor）：
 
 ```bash
-npx skills add /Users/a123456/Desktop/code/google-ai-video-skill --skill google-ai-video-studio -g
+npx skills add yangyaDu/google-ai-video-skill --skill google-ai-video-studio -g
 ```
 
 或者手动将 `skills/google-ai-video-studio/` 复制到对应目录：
@@ -178,7 +182,8 @@ npx skills add /Users/a123456/Desktop/code/google-ai-video-skill --skill google-
 ```text
 google-ai-video-skill/
 ├── LICENSE
-├── README.md
+├── README.md                                       # 中文说明文档
+├── README_EN.md                                    # 英文说明文档
 ├── scripts/
 │   └── install.sh                                  # 本地多 Agent 安装脚本
 └── skills/
