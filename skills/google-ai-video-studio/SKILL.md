@@ -14,7 +14,7 @@ compatibility: >-
   Cursor, OpenCode). Uses bundled zero-dependency scripts in scripts/.
 metadata:
   author: community
-  version: "1.3.1"
+  version: "1.3.2"
 ---
 
 # Google AI Video Studio

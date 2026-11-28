@@ -6,10 +6,10 @@ Use this reference to adapt video production strategy and cost guardrails to the
 
 | Tier | Flow Monthly AI Credits | Flow Native Upscale Ceiling | Colab Monthly Compute Units (CU) | Recommended Colab GPUs | Routing Bias |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Free** | None / minimal trial | Limited | `0 CU` (dynamic free CPU / queued T4) | CPU / free T4 only | Heavy reliance on Gemini App free quotas + local `ffmpeg` + free Colab CPU/T4 light scripts |
-| **Google AI Plus** | Lower monthly pool (region-dependent) | 1080p (plan-dependent) | Pay-as-you-go if purchased separately | T4 / L4 (if CU available) | Conserve Flow credits strictly; generate keyframes carefully; do all assembly locally |
-| **Google AI Pro** | ~**1,000 credits / month** | **1080p** (≤10s native upscale free; 1 credit/s beyond) | **200 CU / month** (90-day validity, stackable) | **L4 (24GB)** primary; **T4 (16GB)** fallback; **A100** off-peak; **skip H100** (denied) | Balanced hybrid: Flow for Veo/Omni + 1080p native upscale; Colab L4 for external/4K/60fps upscale, Blender 3D, and MiniMax H3 batching |
-| **Google AI Ultra (5x / 20x)** | **10,000 – 25,000+ credits / month** | **4K native** | **1,000 – 2,000 CU / month** (90-day validity) | **L4 / A100 / G4 (96GB) / H100** + 24h background execution | Speed & quality first: use Flow native 4K directly; use Colab A100/G4/H100 for heavy Blender/ComfyUI/custom LoRA pipelines |
+| **Free** | `50 daily` (non-rollover) | Limited | `0 CU` (dynamic free CPU / queued T4) | CPU / free T4 only | Heavy reliance on Gemini App free quotas + daily 50 credits + local `ffmpeg` |
+| **Google AI Plus** | `50 daily` + **200 / month** | 1080p (plan-dependent) | Pay-as-you-go if purchased separately | T4 / L4 (if CU available) | Conserve Flow credits strictly; use `veo_3_1_lite` / `omni_1_2_flash`; assemble locally |
+| **Google AI Pro** | `50 daily` + **1,000 / month** | **1080p** (≤10s native upscale free; 1 credit/s beyond) | **200 CU / month** (90-day validity, stackable) | **L4 (24GB)** primary; **T4 (16GB)** fallback; **A100** off-peak; **skip H100** (denied) | Balanced hybrid: Flow (`omni_1_2_flash` / `veo_3_1_lite`) + 1080p native upscale; Colab L4 for external/4K/60fps upscale, Blender 3D, and MiniMax H3 batching |
+| **Google AI Ultra (5x / 20x)** | `50 daily` + **10,000 – 25,000+ / month** | **4K native** | **1,000 – 2,000 CU / month** (90-day validity) | **L4 / A100 / G4 (96GB) / H100** + 24h background execution | Speed & quality first: Flow native 4K directly; Colab A100/G4/H100 for heavy Blender/ComfyUI/custom LoRA pipelines |
 
 > **Important Quota Separation Rule**:
 > - **Gemini App** (chat, Deep Research, built-in quick image/video) uses rolling 5-hour / weekly rate windows and **does not deduct** from Flow's monthly AI Credits or Colab's monthly CU.
@@ -42,3 +42,17 @@ Use this reference to adapt video production strategy and cost guardrails to the
 | **H100** | 80 GB | ~18.0 | Ultra tier only (Pro accounts are rejected immediately) |
 
 **Counter-intuitive cost rule**: For heavy rendering (e.g., Blender or long upscales), a faster GPU (`L4` / `A100`) often costs **fewer total CU** than a slow `T4` because runtime shrinks dramatically.
+
+## 4. Flow Model Lifecycle & Credit Pricing (Avoid Deprecated Burn Traps)
+
+Run `gflow models --json` (or `gflow_list_models`) before dispatching jobs. As of late 2026:
+
+* **Retiring on `2026-12-05` (DO NOT rely on for new pipelines)**:
+  * `veo_3_1_quality` — **100 credits/clip**, `ref_cap: 0` (Pro's 1,000/mo pool only yields 10 rolls; never use for blind trial-and-error).
+  * `veo_3_1_fast` — **20 credits/clip** (10 on Ultra).
+  * `omni_flash` (Omni Flash 1.1).
+* **Active Primary Video Models (`retires_on: null`)**:
+  * **`omni_1_2_flash` (Omni Flash 1.2)** — `3–15s`, up to **7 reference images**. Dynamic cost: `360p` = **1 credit/s** (use daily 50-credit pool for pilots!), `720p` = **3 credits/s** (`11–15s` extensions = 6 credits/s).
+  * **`veo_3_1_lite` / `veo_3_1_lite_lower_priority`** — `4 / 6 / 8s` at `720p`, up to **3 reference images**. Flat **10 credits/clip** (5 credits on Ultra).
+* **Active Keyframe Image Models**:
+  * **`NARWHAL` (`Nano Banana 2.1`, default)** & **`GEM_PIX_2` (`Nano Banana Pro`)** — up to **10 reference images**, low credit cost; always lock keyframes here before video generation.

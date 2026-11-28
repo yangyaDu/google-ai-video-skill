@@ -66,10 +66,10 @@ The skill inspects your current Google AI subscription tier and routes jobs base
 
 | Subscription Tier | Gemini App (Ideation & Research) | Google Flow (Image & Video Gen) | Google Colab (Heavy Compute / Open Models) | Recommended Strategy |
 | :--- | :--- | :--- | :--- | :--- |
-| **Free** | Free rolling quota | Minimal / Trials | `0 CU` (Free queue CPU / T4) | Gemini planning + local `ffmpeg` + free lightweight Colab scripts |
-| **Google AI Plus** | Higher rolling quota | Modest monthly credits | Pay-as-you-go CU purchase | Conserve Flow credits: lock keyframes first; master all audio/video locally |
-| **Google AI Pro** | High rolling quota | **~1,000 credits/mo**<br/>Native upscale up to **1080p** | **200 CU/mo** (90-day validity)<br/>Primary workhorse: **L4 (24GB)** | **Golden Value Duo**: Flow manages Veo & 1080p upscaling; Colab L4 handles 4K/60fps/Blender/MiniMax H3 |
-| **Google AI Ultra** | Maximum rolling quota | **10,000–25,000+ credits/mo**<br/>Native upscale up to **4K** | **1,000–2,000 CU/mo**<br/>Access to **A100 / G4 / H100** | Quality & velocity first: Flow direct 4K output; Colab high-spec cards for 3D camera tracks & bulk open models |
+| **Free** | Free rolling quota | **50 daily credits** (non-rollover) | `0 CU` (Free queue CPU / T4) | Gemini planning + daily 50 credits + local `ffmpeg` |
+| **Google AI Plus** | Higher rolling quota | 50 daily + **200 credits/mo** | Pay-as-you-go CU purchase | Conserve credits via `Veo 3.1 Lite` (10 cr/clip) & `Omni Flash 1.2`; master locally |
+| **Google AI Pro** | High rolling quota | 50 daily + **1,000 credits/mo**<br/>Native upscale up to **1080p** | **200 CU/mo** (90-day validity)<br/>Primary workhorse: **L4 (24GB)** | **Golden Value Duo**: Flow (`Omni Flash 1.2` / `Veo 3.1 Lite`) & 1080p upscaling; Colab L4 for 4K/60fps/Blender/MiniMax H3 |
+| **Google AI Ultra** | Maximum rolling quota | 50 daily + **10,000–25,000+ credits/mo**<br/>Native upscale up to **4K** | **1,000–2,000 CU/mo**<br/>Access to **A100 / G4 / H100** | Quality & velocity first: Flow direct 4K output; Colab high-spec cards for 3D camera tracks & bulk open models |
 
 > **Key Rule**: Gemini App utilizes an independent 5-hour/weekly rolling pool, **never deducting from Flow credits or Colab CUs**. Conducting all topic trend analysis and scriptwriting in Gemini App Deep Research is strictly the most cost-effective approach.
 
